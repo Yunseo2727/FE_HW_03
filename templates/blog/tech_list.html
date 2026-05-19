@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static%}
+
+
+{% block title %}Tech · {{ BRAND_NAME }}{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/lists_section.css' %}">
+<link rel="stylesheet" href="{% static 'css/category.css' %}">
+<link rel="stylesheet" href="{% static 'css/header_section.css' %}">
+<link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+
+
+{% endblock %}
+{% block content %}
+<div class="main">
+    <div class="notes-section">
+        <section class="header_section">
+            <div class="title-stack">
+                <p class="section-label">{{page_eyebrow}}</p>
+                <h2 class="section-title">{{page_h1}}</h2>
+            </div>
+            <div class="search-box">
+                <span class="search-icon">⌕</span>
+                <input class="search-text" placeholder="search posts..." />
+                <span class="shortcut">⌘K</span>
+            </div>
+        </section>
+
+        <section class="category">
+            <div class="chip-all">All</div>
+            {% for category in categories %}
+            <div class="chip">{{category.label}}</div>
+            {% endfor %}
+        </section>
+
+        <section class="lists_section">
+            {% for post in posts %}
+            <article class="post-row">
+                <p class="post-date">{{post.published_at|date:"Y.m.d"}}</p>
+                <div class="contentcol">
+                    <a href="{{ post.get_absolute_url }}">
+                        <h3 class="post-title">{{post.title}}</h3>
+                    </a>
+                    <p class="post-sub">{{ post.subtitle }}</p>
+
+                    <div class="post-tags">
+                        <span class="post-tag-active"><span>{{post.category.label}}</span></span>
+                        {% for tag in post.tags.all %}
+                        <span class="post-tag"><span>#{{ tag.label }}</span></span>
+                        {% endfor %}
+                    </div>
+                </div>
+                <p class="post-time">{{post.read_minutes}} min</p>
+            </article>
+            {% endfor %}
+        </section>
+        <div class="rectangle"></div>
+    </div>
+</div>
+{% endblock %}

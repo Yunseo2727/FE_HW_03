@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}아기사자의 노트{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/hero.css' %}">
+<link rel="stylesheet" href="{% static 'css/section.css' %}">
+<link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-inner">
+        <p class="hero-eyebrow">
+            {{hero.eyebrow_left}} {{hero.eyebrow_right}}
+        </p>
+
+        <h1> {{hero.h1_line1}} <br>
+            {{hero.h1_line2}}<span class="orange-dot">.</span></h1>
+        <p class="hero-content">
+            {{hero.bio_line1}}<br>
+            {{hero.bio_line2}}
+        </p>
+
+        <div class="hero-buttons">
+            <button class="recent-button">최신 글 읽기 →</button>
+            <button class="about-button">about</button>
+            <button class="rss-button">RSS</button>
+        </div>
+
+        <div class="hero-meta">
+            <span class="meta-ellipse"></span>
+            <span class="meta-main">now writing</span>
+            <span class="meta-sub">{{hero.now_writing}}</span>
+
+        </div>
+    </div>
+</section>
+
+<section class="note-section">
+    <h2 class="note-header">
+        <div class="frame">
+            <span class="header-num">01</span>
+            <span class="header-title">오늘의 노트</span>
+        </div>
+        <a href="{% url 'tech_list' %}"><span class="header-more">see all →</span></a>
+    </h2>
+
+    <div class="notes-grid">
+        {% if featured %}
+        <a href="{% url 'tech_detail' featured.slug %}">
+            <div class="main-card">
+                <div class="card-image">{{featured.title}} · cover</div>
+                <div class="card-content">
+                    <div class="chips">
+                        <span class="chips-track">{{featured.category.label}}</span>
+                        <span class="chips-series">{{featured.series_label}}</span>
+                        <span class="chips-date">{{featured.published_at}} · {{featured.read_minutes}} min</span>
+                    </div>
+
+                    <h3 class="card-title">{{featured.title}}</h3>
+                    <p class="note-sub">{{featured.subtitle}}</p>
+                    <p class="readmore">이어 읽기 →</p>
+                </div>
+            </div>
+        </a>
+        {% endif %}
+
+        <aside class="latest-card">
+            <div class="second-title">LATEST · 최근 5편</div>
+
+            {% for post in others %}
+            <a href="{% url 'tech_detail' post.slug %}">
+                <article class="postmini">
+                    <div class="latest-meta">
+                        <span class="latest-chip">{{ post.category.label }}</span>
+                        <span class="latest-date">{{ post.published_at|date:"m.b" }}</span>
+                    </div>
+                    <h3 class="latest-title">{{ post.title }}</h3>
+                </article>
+            </a>
+            {% endfor %}
+        </aside>
+    </div>
+</section>
+{% endblock %}

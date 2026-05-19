@@ -1,0 +1,329 @@
+.note-section {
+    display: flex;
+    width: 100%;
+    padding: 32px 56px;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.note-header {
+    display: flex;
+    width: 1080px;
+    height: 30px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.frame {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.header-num {
+    color: var(--beige-accent-default, #E8794A);
+    font-family: "JetBrains Mono";
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 100%;
+    /* 11px */
+    letter-spacing: 1.54px;
+}
+
+.header-title {
+    color: var(--beige-ink-1, #3A2419);
+
+    /* Heading/H2 Section */
+    font-family: Inter;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 135%;
+    /* 32.4px */
+}
+
+.header-more {
+    color: var(--beige-ink-3, #8A6A55);
+
+    /* Mono/Meta */
+    font-family: "JetBrains Mono";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    /* 12px */
+}
+
+.header-more:hover {
+    color: var(--beige-accent-hover, #C95A2C);
+
+    /* Mono/Meta */
+    font-family: "JetBrains Mono";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    /* 12px */
+}
+
+.notes-grid {
+    display: flex;
+    width: 1080px;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+
+.main-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.main-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px #3A24190F, 0 8px 20px #3A241912;
+}
+
+.card-image {
+    display: flex;
+    width: 660px;
+    height: 240px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    border: 1.5px solid #D9C7A8;
+    border-bottom: none;
+    background-image: linear-gradient(to right,
+            #B59C82 0 6px,
+            transparent 6px 10px);
+    background-size: 10px 1px;
+    background-repeat: repeat-x;
+    background-position: left bottom;
+    background-color: #EFE4D2;
+    color: #8A6A55;
+    /* Mono/Kbd */
+    font-family: "JetBrains Mono";
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    /* 11px */
+}
+
+.card-content {
+    display: flex;
+    width: 660px;
+    padding: 28px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    border-radius: var(--radius-lg, 12px);
+    border: 1.5px solid var(--beige-line-default, #D9C7A8);
+    border-top: none;
+    background: var(--beige-bg-paper, #FBF6EC);
+    box-sizing: border-box;
+}
+
+.chips {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chips-track {
+    display: flex;
+    padding: 4px 10px;
+    align-items: flex-start;
+    gap: 4px;
+    border-radius: 999px;
+    background: #F8DCCA;
+    color: #8C3A19;
+    /* Label/Chip */
+    font-family: Inter;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
+    /* 12px */
+    letter-spacing: 0.24px;
+}
+
+.chips-series {
+    display: flex;
+    padding: 4px 10px;
+    align-items: flex-start;
+    gap: 4px;
+    border-radius: 999px;
+    border: 1px solid #B59C82;
+    color: #5B3A28;
+
+    /* Label/Chip */
+    font-family: Inter;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
+    /* 12px */
+    letter-spacing: 0.24px;
+}
+
+.chips-date {
+    color: #8A6A55;
+    /* Mono/Meta */
+    font-family: "JetBrains Mono";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    /* 12px */
+}
+
+.card-title {
+    align-self: stretch;
+    color: var(--beige-ink-1, #3A2419);
+
+    /* Heading/H2 */
+    font-family: Inter;
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 130%;
+    /* 36.4px */
+    letter-spacing: -0.28px;
+    margin: 0;
+}
+
+.note-sub {
+    align-self: stretch;
+    color: var(--beige-ink-3, #8A6A55);
+
+    /* Body/Small */
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 160%;
+    /* 22.4px */
+    margin: 0;
+}
+
+.readmore {
+    color: var(--beige-accent-ink, #8C3A19);
+
+    /* Mono/Meta */
+    font-family: "JetBrains Mono";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    /* 12px */
+    margin: 0;
+}
+
+.latest-card {
+    display: flex;
+    width: 396px;
+    padding: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-shrink: 0;
+    border-radius: var(--radius-lg, 12px);
+    border: 1.5px solid var(--beige-line-default, #D9C7A8);
+    background: var(--beige-bg-paper, #FBF6EC);
+}
+
+.second-title {
+    color: var(--beige-ink-3, #8A6A55);
+
+    /* Mono/Eyebrow */
+    font-family: "JetBrains Mono";
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    /* 11px */
+    letter-spacing: 1.54px;
+}
+
+.postmini {
+    display: flex;
+    width: 348px;
+    padding: 14px 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    border-bottom: 1px solid var(--beige-line-default, #D9C7A8);
+}
+
+.latest-card a:last-child .postmini {
+    padding-top: 14px;
+    border-bottom: none;
+}
+
+
+.latest-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.latest-chip {
+    display: flex;
+    padding: 4px 10px;
+    align-items: flex-start;
+    gap: 4px;
+    border-radius: 999px;
+    background: var(--beige-accent-soft, #F8DCCA);
+    color: var(--beige-accent-ink, #8C3A19);
+
+    /* Label/Chip */
+    font-family: Inter;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
+    /* 12px */
+    letter-spacing: 0.24px;
+}
+
+.latest-date {
+    color: var(--beige-ink-3, #8A6A55);
+
+    /* Mono/Meta */
+    font-family: "JetBrains Mono";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    /* 12px */
+}
+
+.latest-title {
+    align-self: stretch;
+    color: var(--beige-ink-1, #3A2419);
+
+    /* Body/Small Bold */
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 160%;
+    /* 22.4px */
+    margin: 0;
+}
+
+.latest-title:hover {
+    align-self: stretch;
+    color: var(--beige-accent-ink, #8C3A19);
+
+    /* Body/Small Bold */
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 160%;
+    /* 22.4px */
+}

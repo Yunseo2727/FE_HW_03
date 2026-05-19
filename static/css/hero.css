@@ -1,0 +1,198 @@
+.hero {
+    display: flex;
+    width: 100%;
+    padding: 88px 56px 56px 56px;
+    flex-direction: column;
+}
+
+.hero-inner {
+    width: 880px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.orange-dot {
+    color: var(--beige-accent-default, #E8794A);
+
+    /* Heading/Display */
+    font-family: Inter;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 120%;
+    letter-spacing: -0.96px;
+}
+
+.hero-eyebrow {
+    display: flex;
+    color: #8A6A55;
+
+    /* Mono/Eyebrow */
+    font-family: "JetBrains Mono";
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    /* 11px */
+    letter-spacing: 1.54px;
+}
+
+.hero h1 {
+    width: 880px;
+    color: #3A2419;
+    margin: 0 0;
+
+    /* Heading/Display */
+    font-family: Inter;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 120%;
+    /* 57.6px */
+    letter-spacing: -0.96px;
+}
+
+.hero-content {
+    color: #8A6A55;
+
+    /* Body/Large */
+    font-family: Inter;
+    font-size: 17px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 185%;
+    /* 31.45px */
+}
+
+.recent-button:hover {
+    background: #C95A2C;
+}
+
+.recent-button:active {
+    transform: scale(0.98);
+}
+
+.recent-button {
+    display: flex;
+    padding: 10px 16px;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: 8px;
+    border: none;
+    background: #E8794A;
+    color: #FBF6EC;
+
+    /* Body/Small Bold */
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 160%;
+    /* 22.4px */
+    cursor: pointer;
+}
+
+
+.hero-buttons {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.about-button {
+    display: flex;
+    padding: 10px 16px;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: 8px;
+    border: 1px solid #B59C82;
+    color: #3A2419;
+    background-color: transparent;
+
+    /* Body/Small Bold */
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 160%;
+    /* 22.4px */
+}
+
+.about-button:hover {
+    display: inline-flex;
+    padding: 10px 16px;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--beige-line-strong, #B59C82);
+    background: var(--beige-bg-sunken, #EFE4D2);
+}
+
+.about-button:active {
+    transform: scale(0.98);
+}
+
+.rss-button {
+    display: flex;
+    padding: 10px 16px;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: 8px;
+    border: 1px solid #B59C82;
+    color: #3A2419;
+    background-color: transparent;
+
+    /* Body/Small Bold */
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 160%;
+    /* 22.4px */
+}
+
+
+
+.hero-meta {
+    display: flex;
+    width: 880px;
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid #D8C7B5;
+    align-items: center;
+    gap: 16px;
+}
+
+.meta-ellipse {
+    width: 8px;
+    height: 8px;
+    background: #E8794A;
+    border-radius: 50%;
+}
+
+.meta-main {
+    color: #5B3A28;
+    /* Mono/Meta */
+    font-family: "JetBrains Mono";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    /* 12px */
+}
+
+.meta-sub {
+    color: #3A2419;
+    /* Body/Small */
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 160%;
+    /* 22.4px */
+}
