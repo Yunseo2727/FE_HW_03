@@ -39,8 +39,7 @@
         <section class="article">
             <div class="metatop">
                 <div class="meta-chip">{{ post.category.label }}</div>
-                <span class="meta-text"> {{ post.published_at|date:"Y.m.d" }} · {{ post.read_minutes }} min · {{
-                    post.series_label }}</span>
+                <span class="meta-text"> {{ post.published_at|date:"Y.m.d" }} · {{ post.read_minutes }} min · {{ post.series_label }}</span>
             </div>
             <h1 class="article-title">{{ post.title }}</h1>
             <p class="article-sub">{{ post.subtitle }}</p>
