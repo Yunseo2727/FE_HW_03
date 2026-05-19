@@ -39,7 +39,8 @@
         <section class="article">
             <div class="metatop">
                 <div class="meta-chip">{{ post.category.label }}</div>
-                <span class="meta-text"> {{ post.published_at|date:"Y.m.d" }} · {{ post.read_minutes }} min · {{ post.series_label }}</span>
+                <span class="meta-text"> {{ post.published_at|date:"Y.m.d" }} · {{ post.read_minutes }} min · {{
+                    post.series_label }}</span>
             </div>
             <h1 class="article-title">{{ post.title }}</h1>
             <p class="article-sub">{{ post.subtitle }}</p>
@@ -48,12 +49,20 @@
                 <div class="line"></div>
             </div>
 
-            {% for section in sections|slice:":5" %}
+            {% for section in sections %}
             {% if section.kind == 'p' %}
             <p class="article-content">{{ section.text|linebreaksbr }}</p>
 
             {% elif section.kind == 'h2' %}
+            {% if section.anchor == 'sec-1' %}
             <span class="small-title">1. {{ section.text }}</span>
+            {% elif section.anchor == 'sec-2' %}
+            <span class="small-title">2. {{ section.text }}</span>
+            {% elif section.anchor == 'sec-3' %}
+            <span class="small-title">3. {{ section.text }}</span>
+            {% elif section.anchor == 'sec-4' %}
+            <span class="small-title">4. {{ section.text }}</span>
+            {% endif %}
 
             {% elif section.kind == 'code' %}
             <div class="codeblock">
