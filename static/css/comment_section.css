@@ -186,7 +186,7 @@ button.post-button {
     align-items: center;
     align-self: stretch;
 
-    border:0;
+    border: 0;
     background: none;
 }
 
@@ -200,4 +200,9 @@ button.post-button {
             transparent 6px 10px);
     background-size: 5px 1px;
     background-repeat: repeat-x;
+}
+
+
+.signinprompt .avatar-second {
+    transform: translateY(8px);
 }

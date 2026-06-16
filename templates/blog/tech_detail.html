@@ -39,7 +39,8 @@
         <section class="article">
             <div class="metatop">
                 <div class="meta-chip">{{ post.category.label }}</div>
-                <span class="meta-text"> {{ post.published_at|date:"Y.m.d" }} · {{ post.read_minutes }} min · {{ post.series_label }}</span>
+                <span class="meta-text"> {{ post.published_at|date:"Y.m.d" }} · {{ post.read_minutes }} min · {{
+                    post.series_label }}</span>
             </div>
             <h1 class="article-title">{{ post.title }}</h1>
             <p class="article-sub">{{ post.subtitle }}</p>
@@ -77,25 +78,52 @@
         <aside class="comment_section">
             <span class="comments">comments · {{ post.comments.count }}</span>
 
+            {% if user.is_authenticated %}
+            <form method="post" action="{{ comment_url }}" class="signinprompt">
+                {% csrf_token %}
+
+                <div class="commentitem">
+                    <div class="avatar-second write-avatar">BL</div>
+
+                    <div class="body">
+                        <div class="body-header">
+                            <span class="body-name">아기사자</span>
+                        </div>
+
+                        <input type="text" name="body" class="body-content" placeholder="댓글을 남겨주세요..." required
+                            style="border: none; outline: none; background: transparent; padding: 0;">
+                    </div>
+                </div>
+
+                <button type="submit" class="signin-button">
+                    post →
+                </button>
+            </form>
+
+            {% else %}
             <div class="signinprompt">
                 <div class="prompt-text">
                     <span class="prompt-title">댓글을 남기려면 로그인이 필요해요</span>
                     <span class="prompt-desc">Sign in to leave a note on this page.</span>
                 </div>
-                <button class="signin-button">Sign in →</button>
+                <a href="{% url 'login' %}" class="signin-button"> Sign in →</a>
             </div>
+            {% endif %}
 
             {% for comment in post.comments.all %}
             <div class="commentitem">
                 <div class="avatar-second">{{ comment.initials }}</div>
+
                 <div class="body">
                     <div class="body-header">
                         <span class="body-name">{{ comment.display_name }}</span>
                         <span class="body-date">{{ comment.date_display }}</span>
                     </div>
+
                     <span class="body-content">{{ comment.body }}</span>
                 </div>
             </div>
+
             {% if not forloop.last %}
             <div class="note-divider">
                 <div class="line"></div>

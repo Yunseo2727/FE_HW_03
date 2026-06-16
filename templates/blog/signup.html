@@ -1,7 +1,54 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}회원가입 · {{ BRAND_NAME }}{% endblock %}
 
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/sign.css' %}">
+{% endblock %}
+
 {% block content %}
-{# TODO: W3 — 아기 사자 작성 영역 #}
+<section class="card">
+    <header class="card-header">
+        <p class="eyebrow">SIGN UP · 회원가입</p>
+        <h1>처음 오셨네요<span class="dot">.</span></h1>
+        <p class="description">Make a paper to leave notes, save posts, and join<br>
+            the conversation.</p>
+    </header>
+
+    <div class="note-divider">
+        <div class="line"></div>
+    </div>
+
+    <form class="signup-form" method="post">
+        {% csrf_token %}
+        <div class="textfield">
+            <label for="user-name">NAME · 이름</label>
+            <input id="user-name" name="name" type="text" placeholder="Like Lion">
+        </div>
+        <div class="textfield">
+            <label for="user-id">ID</label>
+            <input id="user-id" name="username" type="text" placeholder="babyLion">
+        </div>
+        <div class="textfield">
+            <label for="user-password">PASSWORD</label>
+            <input id="user-password" name="password" type="password" placeholder="8자 이상, 영문/숫자 포함">
+        </div>
+
+        <div class="agree-box">
+            <input type="checkbox" id="agree" class="agree-checkbox">
+            <label for="agree" class="agree-label">
+                <h3><span>이용약관</span>과 <span>개인정보 처리방침</span>에 동의합니다.<br>
+                    I agree to the <span>Terms</span> and <span>Privacy Policy</span>.</h3>
+            </label>
+        </div>
+
+        <button type="submit">Create account →</button>
+    </form>
+
+    <p class="signin-text">
+        이미 계정이 있으신가요?
+        <a href="{% url 'login' %}" class="Sign">Sign in</a>
+    </p>
+</section>
 {% endblock %}
